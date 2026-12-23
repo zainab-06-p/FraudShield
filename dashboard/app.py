@@ -21,7 +21,7 @@ def bundle():
 
 page = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<link rel="icon" href="data:,"><title>FraudShield · CFIN</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236b4aea'/%3E%3Cpath d='M16 4L27 9V15Q27 23 16 28Q5 23 5 15V9Z' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M11 15L15 19L22 12' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E"><title>PrismWatch · CFIN</title>
 <style>
 * {
   box-sizing: border-box;
@@ -1093,6 +1093,141 @@ form label {
 .welcome:after{opacity:.48;left:31%;width:95%}
 .sceneControl span{padding:5px 9px;border-radius:20px;background:#110e39a8;backdrop-filter:blur(8px)}
 @media(max-width:760px){.welcome:after{left:-10%;width:120%}.more button+button{border-radius:0}.more button:last-child{border-radius:0 0 16px 16px}}
+
+/* Small screens and touch navigation */
+.mobileBrand,.navShade,.closeNav{display:none}
+body:has(.backdrop){overflow:hidden}
+.drawer,aside{overscroll-behavior:contain}
+.scroll{container-type:inline-size}
+@container (max-width: 682px){
+  table,tbody{display:block;width:100%;white-space:normal}
+  thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  tbody{display:grid;gap:10px}
+  tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 12px;border:1px solid var(--line);border-radius:13px;padding:14px;align-items:start}
+  td{display:block;min-width:0;overflow-wrap:anywhere;border:none;padding:0;font-weight:600;font-size:14px}
+  td::before{content:attr(data-label);display:block;font-size:12px;font-weight:400;color:var(--dim);margin-bottom:2px}
+  td:first-child{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:9px;color:var(--purple);font-size:15px}
+  tr:last-child td:first-child{border-bottom:1px solid var(--line)}
+  td:first-child::before{display:inline;margin-right:8px}
+  td .badge{white-space:normal}
+  td .badge svg{flex-shrink:0}
+  .alertsTable tr{grid-template-areas:'id risk' 'bank network' 'type date';align-items:center;gap:4px 6px;padding:12px 13px}
+  .alertsTable td{font-weight:500;font-size:13px}
+  .alertsTable td:first-child,.alertsTable tr:last-child td:first-child{grid-area:id;border:none;padding:0}
+  .alertsTable td::before{display:none}
+  .alertsTable td:first-child button{padding:3px 0;font-size:14px;overflow-wrap:anywhere}
+  .alertsTable td:nth-child(2){grid-area:bank;font-weight:600}
+  .alertsTable td:nth-child(3){grid-area:type}
+  .alertsTable td:nth-child(4){grid-area:date;text-align:right}
+  .alertsTable td:nth-child(3),.alertsTable td:nth-child(4){color:var(--dim);font-size:12px}
+  .alertsTable td:nth-child(5){grid-area:risk}
+  .alertsTable td:nth-child(5) .row{justify-content:flex-end;gap:6px}
+  .alertsTable td:nth-child(5) .row:before{content:"Risk";color:var(--dim);font-size:12px}
+  .alertsTable td:nth-child(5) b{border-bottom:2px solid var(--risk-color)}
+  .alertsTable .bar,.alertsTable td:last-child{display:none}
+  .alertsTable td:nth-child(6){grid-area:network;text-align:right;font-size:12px}
+  .alertsTable td:nth-child(6) .badge{padding:3px 8px}
+  .logTable tr{grid-template-columns:.95fr 1.45fr auto;gap:7px 6px;padding:10px 12px}
+  .logTable td,.logTable td:first-child,.logTable tr:last-child td:first-child{font-size:13px;grid-column:auto;border:0;padding:0}
+  .logTable td:first-child::before{display:block}
+  .logTable td::before{font-size:11px}
+  .logTable td:nth-child(3){text-align:right}
+  .logTable td[data-empty="true"]{display:none}
+  .logTable td:nth-child(6){grid-column:auto}
+  .logTable td:nth-child(6)::before{content:"Excluded"}
+  @container (max-width:300px){
+    .logTable tr{grid-template-columns:.95fr 1.5fr auto;padding:10px 8px}
+    .logTable td{font-size:12px}
+  }
+}
+@media(max-width:990px){
+  header{position:sticky;top:0;z-index:2;padding-inline:12px;flex-wrap:nowrap!important}
+  header .row{gap:4px}
+  header .icon,.drawer .icon,.sceneControl button{width:auto;min-width:44px;min-height:44px}
+  header .row:first-child>:is(b,small,svg),header .glyph{display:none}
+  .mobileBrand{display:inline-flex;color:var(--ink);padding:0 3px;gap:7px;font-size:18px;background:transparent;font-weight:700;letter-spacing:-.6px;border:none;min-height:44px}
+  .mobileBrand .logo{width:29px;height:31px;border-radius:9px;color:white;box-shadow:none}
+  .navShade{display:block;position:fixed;inset:0;z-index:4;background:#10142a80;backdrop-filter:blur(3px)}
+  aside.open{z-index:5;width:min(305px,91vw);box-shadow:4px 0 25px #11132e40;padding:16px 14px calc(20px + env(safe-area-inset-bottom))}
+  aside .brand{padding:0 0 7px 10px;gap:9px}
+  .closeNav{display:inline-flex;min-height:44px;width:44px;justify-content:center;margin-left:auto;padding:0}
+  aside .caption{margin-top:14px}
+  aside button{min-height:45px}
+  body:has(aside.open){overflow:hidden}
+  .drawer{width:min(100%,485px);padding:0 20px calc(26px + env(safe-area-inset-bottom));max-height:100dvh}
+  .drawer>.line:first-child{position:sticky;top:0;z-index:2;margin:0 0 18px;background:var(--card);padding:10px 0}
+  .drawer form label,.drawer form,.drawer .stack{min-width:0;grid-template-columns:minmax(0,1fr)}
+  .drawer form button,.drawer input,.drawer select,.drawer .stack button{min-height:46px}
+  .drawer form input,.drawer form select{width:100%;font-size:16px}
+  .drawer .line{overflow-wrap:anywhere}
+  .drawer .spread b{max-width:100%}
+  .drawer .line>b{margin-left:auto}
+  .space button{min-width:40px;min-height:40px}
+  .space .row{gap:6px}
+  .sceneControl button{width:44px;height:44px}
+  .space .scene{touch-action:pan-y}
+  .model{touch-action:pan-y}
+}
+@media(max-width:760px){
+  .body{padding:16px 14px calc(30px + env(safe-area-inset-bottom))}
+  .title{gap:14px;margin-bottom:17px}
+  .title .actions,.welcome .actions{display:grid;grid-template-columns:1fr 1.08fr;gap:8px;width:100%}
+  .actions button,.welcome .actions button{min-height:45px;padding:9px 5px;font-size:clamp(12px,3.45vw,14px);gap:5px;line-height:1.2}
+  .welcome .actions button{font-size:clamp(12px,3.12vw,14px)}
+  .panel button:not(.mono),.homeHeading button,.panel select,.panel input:not([type=checkbox]){min-height:42px}
+  .stat .spread{flex-wrap:nowrap;gap:6px;align-items:center}
+  .stat .spread small{line-height:1.3;font-size:12px}
+  .stat .glyph{flex-shrink:0}
+  .stat .sub{line-height:1.4}
+  .panel .legend{gap:8px 13px}
+  .panel select{max-width:100%}
+  .panel .row.wrap.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .row.wrap.filters>input,.row.wrap.filters>select:only-child{grid-column:1/-1}
+  .row.wrap.filters>select,.row.wrap.filters input{width:100%;min-width:0}
+  .row.wrap.filters label:has([type=checkbox]){grid-row:2;grid-column:2;display:flex;gap:8px;align-items:center;min-height:44px}
+  .row.wrap.filters label input[type=checkbox]{width:19px;height:19px;accent-color:var(--purple)}
+  .row.wrap.filters label:has([type=date]){display:grid;gap:4px;min-width:0;color:var(--dim);font-size:12px}
+  .row.wrap.filters label input[type=date]{display:block;width:100%;min-width:0;max-width:100%;padding:8px 4px;font-size:14px;color:var(--ink);font-family:inherit}
+  .row.wrap.filters>input,.row.wrap.filters>select{font-size:16px;padding-inline:10px}
+  .spread.filters .row{flex:auto;justify-content:flex-end}
+  .spread.filters button{padding:8px 11px}
+  .stack{gap:14px}
+  .panel .notice,.notice span{overflow-wrap:anywhere;min-width:0}
+  .space .scene{min-height:200px;height:clamp(200px,58vw,305px)}
+  .space.large .scene{min-height:225px}
+  .panel .space small,.space small{font-size:12px}
+  .homeHeading{margin:14px 0 9px}
+}
+@media(max-width:370px){
+  .body{padding-inline:10px}
+  .panel{padding:13px}
+  .stat{padding:10px}
+  .welcome .actions{grid-template-columns:1fr}
+  .welcome .actions button{font-size:14px}
+  .title .actions button{font-size:12px}
+  .copy{padding:23px 16px 0}
+  .welcome h1{font-size:38px}
+  .eyebrow{letter-spacing:.65px}
+  .num{font-size:22px}
+  .space h2{font-size:15px}
+  .drawer{padding-inline:15px}
+  .drawer .num{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .row.wrap.filters label input[type=date]{font-size:13px}
+}
+@media(max-width:345px){
+  .panel .row.wrap.filters{grid-template-columns:minmax(0,1fr)}
+  .row.wrap.filters label:has([type=checkbox]){grid-row:auto;grid-column:auto}
+  .row.wrap.filters label input[type=date]{font-size:16px}
+  .stat .glyph{display:none}
+  .panel .spread{gap:7px}
+  .title .actions{grid-template-columns:1fr}
+  header{padding-inline:5px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  header{position:static}
+  aside.open{padding-top:7px}
+  .drawer>.line:first-child{padding:3px 0}
+}
 </style></head><body><div id="root"></div><script src="/app.js"></script></body></html>"""
 
 jsx = r"""
@@ -1413,10 +1548,10 @@ function Ring({ d, select, selected, large = false }) {
     </section>
   );
 }
-function Table({ head, children }) {
+function Table({ head, children, variant = "" }) {
   return (
     <div className="scroll">
-      <table>
+      <table className={variant}>
         <thead>
           <tr>
             {head.map((h) => (
@@ -1424,7 +1559,12 @@ function Table({ head, children }) {
             ))}
           </tr>
         </thead>
-        <tbody>{children}</tbody>
+        <tbody>
+          {React.Children.map(children, row => React.isValidElement(row) ?
+            React.cloneElement(row, {}, React.Children.map(row.props.children, (cell,i) =>
+              React.isValidElement(cell) ? React.cloneElement(cell, {"data-label":head[i],"data-empty":cell.props.children==="–"}) : cell
+            )) : row)}
+        </tbody>
       </table>
     </div>
   );
@@ -1433,10 +1573,10 @@ function Alerts({ rows, open, d }) {
   return (
     <>
       <Table
-        head={["Transaction", "Institution", "Type", "Simulation date", "Risk score", "Network", ""]}
+        variant="alertsTable" head={["Transaction", "Institution", "Type", "Simulation date", "Risk score", "Network", ""]}
       >
         {rows.map((r) => (
-          <tr className="click" key={r.id} onClick={() => open(r)}>
+          <tr className="click" style={{"--risk-color":r.score > 0.9 ? "#ef5480" : "#f4b34c"}} key={r.id} onClick={() => open(r)}>
             <td>
               <button className="link mono">{r.id}</button>
             </td>
@@ -1584,11 +1724,11 @@ function List({ d, open, filter, log = false }) {
         ) : (
           <>
             <input
-              placeholder="ID, fingerprint or type"
+              aria-label="Find alerts" placeholder="ID, fingerprint or type"
               value={f.q}
               onChange={(e) => update({ q: e.target.value })}
             />
-            <select value={f.bank || ""} onChange={(e) => update({ bank: e.target.value })}>
+            <select aria-label="Filter by bank" value={f.bank || ""} onChange={(e) => update({ bank: e.target.value })}>
               <option value="">All banks</option>
               {d.banks.map((b) => (
                 <option key={b.name}>{b.name}</option>
@@ -1616,7 +1756,7 @@ function List({ d, open, filter, log = false }) {
         )}
       </div>
       {log ? (
-        <Table head={["Sender", "Message", "Payload", "Round", "Noise σ", "Excluded bank"]}>
+        <Table variant="logTable" head={["Sender", "Message", "Payload", "Round", "Noise σ", "Excluded bank"]}>
           {rows.items.map((r, i) => (
             <tr key={i}>
               <td>{r.bank}</td>
@@ -2258,7 +2398,7 @@ function HomeScreen({ d, s, go, post, open }) {
             <span>across banks.</span>
           </h1>
           <p>
-            FraudShield connects {d.banks.length} simulated banks to spot shared fraud patterns. Each
+            PrismWatch connects {d.banks.length} simulated banks to spot shared fraud patterns. Each
             bank trains locally and keeps its transaction records private.
           </p>
           <div className="actions">
@@ -2803,16 +2943,31 @@ function App() {
     select(r);
     go(2);
   }
-  if (!d) return <div className="body">{error || "Connecting to FraudShield…"}</div>;
+  effect(() => {
+    if (!menu) return;
+    const onKey = e => { if (e.key === "Escape") toggle(false) };
+    const wide = matchMedia("(min-width: 991px)");
+    const dismiss = () => toggle(false);
+    wide.addEventListener("change", dismiss);
+    window.addEventListener("keydown", onKey);
+    document.querySelector(".closeNav")?.focus({ preventScroll: true });
+    return () => {
+      wide.removeEventListener("change", dismiss);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menu]);
+  if (!d) return <div className="body">{error || "Connecting to PrismWatch…"}</div>;
   const shared = { d, s, go, open, ring, post };
   return (
     <>
-      <aside className={menu ? "open" : ""}>
+      {menu && <div className="navShade" aria-hidden="true" onClick={() => toggle(false)} />}
+      <aside id="navigation" aria-label="PrismWatch navigation" className={menu ? "open" : ""}>
         <div className="brand row">
           <span className="logo">
             <ShieldCheck size={25} />
           </span>
-          FraudShield
+          PrismWatch
+          <button aria-label="Close menu" className="closeNav" onClick={() => toggle(false)}><X size={20}/></button>
         </div>
         <div className="caption">Workspace</div>
         <button
@@ -2846,11 +3001,14 @@ function App() {
           <small>CFIN · PaySim simulation</small>
         </div>
       </aside>
-      <main onClick={() => menu && toggle(false)}>
+      <main inert={menu || item ? "" : undefined}>
         <header className="spread">
           <div className="row">
-            <button className="menu icon" aria-label="Menu" onClick={() => toggle(true)}>
+            <button className="menu icon" aria-label="Menu" aria-controls="navigation" aria-expanded={menu} onClick={() => toggle(true)}>
               <Menu size={19} />
+            </button>
+            <button className="mobileBrand" onClick={() => go(HOME)} aria-label="PrismWatch home">
+              <span className="logo"><ShieldCheck size={20}/></span>PrismWatch
             </button>
             <b>CFIN</b>
             <ChevronRight size={15} />

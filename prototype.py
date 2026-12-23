@@ -186,7 +186,7 @@ class Network:
 def create_app(network=None, hosted=False):
     n = network or Network()
     app = FastAPI(
-        title="FraudShield",
+        title="PrismWatch",
         docs_url="/api/docs" if hosted else "/docs",
         openapi_url="/api/openapi.json" if hosted else "/openapi.json",
         redoc_url=None,
