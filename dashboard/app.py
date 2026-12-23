@@ -2722,15 +2722,15 @@ function App() {
     [dark, theme] = state(localStorage.theme === "dark"),
     [error, fail] = state(""),
     version = useRef(-1);
-  const live=useRef(null),pending=useRef(false)
+  const live=useRef(null),pending=useRef(false),stepping=useRef(null)
   async function refresh() {
     let v = await api("status");
-    live.current=v; status(v);
     if (v.version !== version.current) {
       let data = await api("overview");
       version.current = data.version;
       update(data);
     }
+    live.current=v; status(v);
   }
   effect(() => {
     let active = false;
@@ -2739,7 +2739,7 @@ function App() {
       if(live.current?.hosted && !live.current.playing && version.current>=0)return;
       active = true;
       try {
-        if(live.current?.hosted && live.current.playing)await api("step",{})
+        if(live.current?.hosted && live.current.playing){stepping.current=api("step",{});await stepping.current;stepping.current=null;if(pending.current)return}
         await refresh();
         fail((x) => (x === "Connection lost" ? "" : x));
       } catch {
@@ -2757,11 +2757,13 @@ function App() {
     document.documentElement.classList.toggle("dark", dark);
   }, [dark]);
   async function post(path, body = {}) {
-    if(pending.current)return
+    if(pending.current && path!=="poison"){fail("Please wait for the current action to finish.");return}
+    if(path==="poison"){try{return await api(path,body)}catch(e){fail(e.message);return}}
     pending.current=true
     if(path==="train" && live.current?.hosted)status(x=>({...x,busy:true,progress:"Training eight federated rounds for this session…"}))
     try {
       fail("");
+      if(stepping.current)await stepping.current.catch(()=>{});
       let data = await api(path, body);
       await refresh();
       return data;
