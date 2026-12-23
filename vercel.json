@@ -1,0 +1,18 @@
+{
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "public",
+  "functions": {
+    "api/service.py": {
+      "includeFiles": "{api/benchmark.json.gz,api/features.npz,src/**,prototype.py,dashboard/app.py}",
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/service"
+    }
+  ]
+}
