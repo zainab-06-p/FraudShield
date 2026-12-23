@@ -2756,23 +2756,28 @@ function App() {
     localStorage.theme = dark ? "dark" : "light";
     document.documentElement.classList.toggle("dark", dark);
   }, [dark]);
-  async function post(path, body = {}) {
-    if(pending.current && path!=="poison"){fail("Please wait for the current action to finish.");return}
-    if(path==="poison"){try{return await api(path,body)}catch(e){fail(e.message);return}}
-    pending.current=true
-    if(path==="train" && live.current?.hosted)status(x=>({...x,busy:true,progress:"Training eight federated rounds for this session…"}))
-    try {
-      fail("");
-      if(stepping.current)await stepping.current.catch(()=>{});
-      let data = await api(path, body);
-      await refresh();
-      return data;
-    } catch (e) {
-      fail(e.message);
-      if(live.current?.hosted)status(live.current)
-    }finally{
-      pending.current=false;
-    }
+  const actions = useRef(Promise.resolve());
+  function post(path, body = {}) {
+    // Serialize writes so each request carries the previous response's session cookie.
+    const execute = async () => {
+      pending.current = true;
+      if (path === "train" && live.current?.hosted)
+        status(x => ({...x,busy:true,progress:"Training eight federated rounds for this session…"}));
+      try {
+        fail("");
+        if (stepping.current) await stepping.current.catch(() => {});
+        const result = await api(path, body);
+        if (path !== "poison") await refresh();
+        return result;
+      } catch (e) {
+        fail(e.message);
+        if (live.current?.hosted) status(live.current);
+      } finally {
+        pending.current = false;
+      }
+    };
+    actions.current = actions.current.then(execute, execute);
+    return actions.current;
   }
   effect(() => {
     const change = () => {
